@@ -1,0 +1,14 @@
+replicaCount: 1
+
+image:
+  repository: 443370672158.dkr.ecr.us-east-1.amazonaws.com/iba-prod-backend
+  tag: "01aa7945e5046f57482cf68f01662cc768667321"
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8080
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+    service.beta.kubernetes.io/aws-load-balancer-internal: "false"
